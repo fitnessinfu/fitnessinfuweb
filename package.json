@@ -7,7 +7,13 @@
     "build": "next build",
     "start": "next start -p 7000",
     "lint": "eslint",
-    "seed": "node scripts/seed-courses.mjs"
+    "seed": "node scripts/seed-courses.mjs",
+    "pm2:start": "pm2 start ecosystem.config.cjs --env production",
+    "pm2:stop": "pm2 stop fitnessinfuweb",
+    "pm2:restart": "pm2 restart ecosystem.config.cjs --env production",
+    "pm2:delete": "pm2 delete fitnessinfuweb",
+    "pm2:logs": "pm2 logs fitnessinfuweb",
+    "pm2:status": "pm2 status"
   },
   "dependencies": {
     "@next/swc-win32-x64-msvc": "^16.2.3",
