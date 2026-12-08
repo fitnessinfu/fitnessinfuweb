@@ -168,11 +168,12 @@ export default function Navbar() {
           </Link>
         )}
 
-        <Link href="/courses" onClick={closeMenu} className="mob-courses-highlight">
-          📚 All Courses (Free &amp; Paid)
-        </Link>
         <Link href="/premium-courses" onClick={closeMenu} className="mob-premium">
-          ⭐ Premium Courses
+          Premium Courses
+        </Link>
+
+        <Link href="/courses" onClick={closeMenu} className="mob-courses-highlight">
+          All Courses
         </Link>
 
         {isHome ? (
