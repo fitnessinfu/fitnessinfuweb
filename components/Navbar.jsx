@@ -171,6 +171,9 @@ export default function Navbar() {
         <Link href="/courses" onClick={closeMenu} className="mob-courses-highlight">
           📚 All Courses (Free &amp; Paid)
         </Link>
+        <Link href="/premium-courses" onClick={closeMenu} className="mob-premium">
+          ⭐ Premium Courses
+        </Link>
 
         {isHome ? (
           <>
@@ -191,7 +194,6 @@ export default function Navbar() {
         )}
         <Link href="/sleep" onClick={closeMenu}>Sleep Test</Link>
         <Link href="/tdee" onClick={closeMenu}>TDEE Calculator</Link>
-        <Link href="/premium-courses" onClick={closeMenu} className="mob-premium">⭐ Premium Courses</Link>
         {isHome ? (
           <>
             <a href="#contact" onClick={closeMenu}>Contact</a>

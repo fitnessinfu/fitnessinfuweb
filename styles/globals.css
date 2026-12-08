@@ -754,16 +754,17 @@ a { text-decoration: none; color: inherit; }
 /* ─── MOBILE ─────────────────────────────────────────── */
 @media (max-width: 1024px) {
     .test-cards { grid-template-columns: repeat(3,1fr); }
-}
-@media (max-width: 860px) {
-    #nav { padding: 0 24px; }
     .nav-links, .nav-cta { display: none; }
     .nav-hamburger { display: flex; }
     .nav-mobile {
         display: none; position: fixed;
         top: 74px; left: 0; right: 0;
+        max-height: calc(100vh - 74px);
+        max-height: calc(100dvh - 74px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
         background: rgba(11,21,40,0.99);
-        padding: 24px 28px;
+        padding: 20px 28px 28px;
         border-top: 1px solid var(--border);
         flex-direction: column; gap: 0;
         z-index: 998;
@@ -771,9 +772,9 @@ a { text-decoration: none; color: inherit; }
     .nav-mobile.open { display: flex; }
     .nav-mobile a {
         font-family: 'Barlow Condensed', sans-serif;
-        font-size: 1.2rem; font-weight: 700;
+        font-size: 1.15rem; font-weight: 700;
         letter-spacing: 2px; text-transform: uppercase;
-        color: var(--text); padding: 16px 0;
+        color: var(--text); padding: 13px 0;
         border-bottom: 1px solid var(--border);
         display: block;
     }
@@ -783,6 +784,9 @@ a { text-decoration: none; color: inherit; }
         color: #fff; text-align: center;
         padding: 14px; border: none; border-bottom: none;
     }
+}
+@media (max-width: 860px) {
+    #nav { padding: 0 24px; }
     #about, #services, #testing, #philosophy, #testimonials, #cta, #contact { padding: 72px 24px; }
     .hero-content { padding: 120px 24px 80px; }
     .hero-scroll { left: 24px; }
