@@ -5,18 +5,12 @@
   "scripts": {
     "dev": "next dev --turbopack -p 7000",
     "build": "next build",
-    "start": "next start -p 7000",
+    "start": "pm2 start ecosystem.config.cjs --env production",
+    "stop": "pm2 stop fitnessinfuweb",
     "lint": "eslint",
-    "seed": "node scripts/seed-courses.mjs",
-    "pm2:start": "pm2 start ecosystem.config.cjs --env production",
-    "pm2:stop": "pm2 stop fitnessinfuweb",
-    "pm2:restart": "pm2 restart ecosystem.config.cjs --env production",
-    "pm2:delete": "pm2 delete fitnessinfuweb",
-    "pm2:logs": "pm2 logs fitnessinfuweb",
-    "pm2:status": "pm2 status"
+    "seed": "node scripts/seed-courses.mjs"
   },
   "dependencies": {
-    "@next/swc-win32-x64-msvc": "^16.2.3",
     "bcryptjs": "^3.0.3",
     "jose": "^6.2.13",
     "mongodb": "^7.7.0",
