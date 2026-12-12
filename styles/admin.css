@@ -152,6 +152,7 @@
 /* Main Content Area */
 .admin-main {
   flex: 1;
+  min-width: 0;
   margin-left: 270px;
   min-height: 100vh;
   display: flex;
@@ -460,6 +461,16 @@
   outline: none;
 }
 
+.admin-input:-webkit-autofill,
+.admin-input:-webkit-autofill:hover,
+.admin-input:-webkit-autofill:focus,
+.admin-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #080f1d inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
 .admin-search-input {
   min-width: 260px;
 }
@@ -588,18 +599,186 @@
   gap: 8px;
 }
 
+/* Mobile Navigation Chrome (hidden on desktop) */
+.admin-mobile-header {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 60px;
+  padding: 0 16px;
+  background: #080f1d;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 95;
+}
+
+.admin-mobile-menu-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  padding: 8px 9px;
+  cursor: pointer;
+}
+
+.admin-mobile-menu-btn span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #ffffff;
+}
+
+.admin-mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.admin-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.admin-brand-row .admin-brand {
+  border-bottom: none;
+  flex: 1;
+}
+
+.admin-sidebar-close {
+  display: none;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.7rem;
+  line-height: 1;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.admin-sidebar-backdrop {
+  display: none;
+}
+
 /* Responsive adjustments */
 @media (max-width: 900px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+  .admin-mobile-header {
+    display: flex;
+  }
   .admin-sidebar {
     transform: translateX(-100%);
+    z-index: 200;
+    max-width: 85vw;
   }
   .admin-sidebar.open {
     transform: translateX(0);
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.65);
+  }
+  .admin-sidebar-close {
+    display: block;
+  }
+  .admin-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(2px);
+    z-index: 150;
   }
   .admin-main {
     margin-left: 0;
+    min-height: calc(100vh - 60px);
   }
-  .admin-grid-2, .admin-grid-3 {
+  .admin-topbar {
+    height: auto;
+    min-height: 60px;
+    padding: 14px 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: static;
+  }
+  .admin-topbar-title {
+    font-size: 1.45rem;
+  }
+  .admin-topbar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .admin-content {
+    padding: 16px;
+  }
+  .admin-card {
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .admin-card-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .admin-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .admin-toolbar-group {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 10px;
+  }
+  .admin-search-input {
+    min-width: 0;
+    width: 100%;
+  }
+  .admin-toolbar .admin-input,
+  .admin-toolbar .admin-select {
+    width: 100%;
+  }
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .admin-grid-2,
+  .admin-grid-3 {
     grid-template-columns: 1fr;
+  }
+  .admin-pagination {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .admin-modal-overlay,
+  .admin-modal-backdrop {
+    padding: 12px;
+  }
+  .admin-modal-content,
+  .admin-modal-box {
+    padding: 18px;
+    max-height: 88vh;
+  }
+  .admin-modal-actions {
+    flex-wrap: wrap;
+    justify-content: stretch;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .stat-value {
+    font-size: 2rem;
   }
 }

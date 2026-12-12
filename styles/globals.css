@@ -1831,6 +1831,19 @@ a { text-decoration: none; color: inherit; }
     border-color: var(--orange);
     box-shadow: 0 0 0 2px var(--orange-dim);
 }
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus,
+.form-input:-webkit-autofill:active,
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #081120 inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff;
+    transition: background-color 9999s ease-in-out 0s;
+}
 .input-toggle-btn {
     position: absolute;
     right: 14px;

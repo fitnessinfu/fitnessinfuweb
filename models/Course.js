@@ -445,6 +445,10 @@ export async function getAllAdminCourses({
   const db = await getDatabase();
   const enrollmentsColl = db.collection('enrollments');
 
+  if ((await collection.estimatedDocumentCount()) === 0) {
+    await seedInitialCourses();
+  }
+
   const safePage = Math.max(1, parseInt(page, 10) || 1);
   const safeLimit = Math.min(100, Math.max(1, parseInt(limit, 10) || 10));
   const skip = (safePage - 1) * safeLimit;

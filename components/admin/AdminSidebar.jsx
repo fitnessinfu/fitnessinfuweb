@@ -34,16 +34,66 @@ export default function AdminSidebar({ admin }) {
 
   return (
     <>
-      <aside className={`admin-sidebar ${mobileOpen ? 'open' : ''}`}>
-        <Link href="/admin/dashboard" className="admin-brand">
-          <Image src="/logo.jpeg" alt="Fitnessinfu Logo" width={38} height={38} style={{ borderRadius: '4px' }} />
-          <div>
-            <div className="admin-brand-title">
-              FITNESS<span>INFU</span>
-            </div>
-            <div className="admin-brand-tag">Admin Console</div>
+      {/* Mobile Header Bar */}
+      <div className="admin-mobile-header">
+        <button
+          type="button"
+          className="admin-mobile-menu-btn"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label="Toggle admin navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <Link href="/admin/dashboard" className="admin-mobile-brand" onClick={() => setMobileOpen(false)}>
+          <Image src="/logo.jpeg" alt="Fitnessinfu Logo" width={30} height={30} style={{ borderRadius: '4px' }} />
+          <div className="admin-brand-title" style={{ fontSize: '1.25rem' }}>
+            FITNESS<span>INFU</span> <span style={{ fontSize: '0.75rem', opacity: 0.75 }}>ADMIN</span>
           </div>
         </Link>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          disabled={loggingOut}
+          className="btn-admin-logout"
+          title="Sign out of Admin Console"
+        >
+          {loggingOut ? '...' : 'Logout'}
+        </button>
+      </div>
+
+      {/* Mobile Drawer Backdrop */}
+      {mobileOpen && (
+        <div
+          className="admin-sidebar-backdrop"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside className={`admin-sidebar ${mobileOpen ? 'open' : ''}`}>
+        <div className="admin-brand-row">
+          <Link href="/admin/dashboard" className="admin-brand" onClick={() => setMobileOpen(false)}>
+            <Image src="/logo.jpeg" alt="Fitnessinfu Logo" width={38} height={38} style={{ borderRadius: '4px' }} />
+            <div>
+              <div className="admin-brand-title">
+                FITNESS<span>INFU</span>
+              </div>
+              <div className="admin-brand-tag">Admin Console</div>
+            </div>
+          </Link>
+          <button
+            type="button"
+            className="admin-sidebar-close"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Close admin navigation"
+          >
+            ×
+          </button>
+        </div>
 
         <nav className="admin-nav">
           {NAV_ITEMS.map((item) => {
