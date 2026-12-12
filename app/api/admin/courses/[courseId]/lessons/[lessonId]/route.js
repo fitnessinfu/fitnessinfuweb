@@ -93,7 +93,7 @@ export async function DELETE(request, { params }) {
     // Clean up media file from the course folder if not protected and not used by other lessons
     if (course && targetVideoFileName && !PROTECTED_SEED_MEDIA.has(targetVideoFileName)) {
       const courseMediaDir = getCourseMediaDirectory(course.slug, course.title || '');
-      const filePath = path.resolve(courseMediaDir, targetVideoFileName);
+      const filePath = path.resolve(/*turbopackIgnore: true*/ courseMediaDir, targetVideoFileName);
 
       // Check other lessons in this course to make sure it's not referenced elsewhere
       let refCount = 0;
@@ -105,9 +105,9 @@ export async function DELETE(request, { params }) {
         }
       }
 
-      if (refCount === 0 && filePath.startsWith(courseMediaDir) && fs.existsSync(filePath)) {
+      if (refCount === 0 && filePath.startsWith(courseMediaDir) && fs.existsSync(/*turbopackIgnore: true*/ filePath)) {
         try {
-          fs.unlinkSync(filePath);
+          fs.unlinkSync(/*turbopackIgnore: true*/ filePath);
         } catch (unlinkErr) {
           console.warn('Could not clean up deleted lesson video file:', unlinkErr);
         }

@@ -106,8 +106,8 @@ export async function POST(request) {
       const safeLessonId = lessonId ? slugify(lessonId) : 'lesson';
       const safeFileName = `${safeLessonId}-${timestamp}${ext}`;
 
-      tempPath = path.resolve(courseMediaDir, `${safeFileName}.part`);
-      const targetPath = path.resolve(courseMediaDir, safeFileName);
+      tempPath = path.resolve(/*turbopackIgnore: true*/ courseMediaDir, `${safeFileName}.part`);
+      const targetPath = path.resolve(/*turbopackIgnore: true*/ courseMediaDir, safeFileName);
 
       // Traversal protection: verify that target path strictly resides within the course directory
       if (!targetPath.startsWith(courseMediaDir)) {
@@ -117,15 +117,15 @@ export async function POST(request) {
       // Stream to tempPath to avoid high memory spikes on large video payloads
       const webStream = file.stream();
       const nodeStream = Readable.fromWeb(webStream);
-      const writeStream = fs.createWriteStream(tempPath);
+      const writeStream = fs.createWriteStream(/*turbopackIgnore: true*/ tempPath);
       await pipeline(nodeStream, writeStream);
 
       // Atomic rename to final destination
-      fs.renameSync(tempPath, targetPath);
+      fs.renameSync(/*turbopackIgnore: true*/ tempPath, /*turbopackIgnore: true*/ targetPath);
       tempPath = null;
 
       // Verify the file exists and is readable
-      const stat = fs.statSync(targetPath);
+      const stat = fs.statSync(/*turbopackIgnore: true*/ targetPath);
       if (!stat || stat.size === 0) {
         throw new Error('Video file verification failed on disk after write.');
       }
@@ -151,8 +151,8 @@ export async function POST(request) {
           oldVideoFileName !== safeFileName &&
           !PROTECTED_SEED_MEDIA.has(oldVideoFileName)
         ) {
-          const oldFilePath = path.resolve(courseMediaDir, oldVideoFileName);
-          if (oldFilePath.startsWith(courseMediaDir) && fs.existsSync(oldFilePath)) {
+          const oldFilePath = path.resolve(/*turbopackIgnore: true*/ courseMediaDir, oldVideoFileName);
+          if (oldFilePath.startsWith(courseMediaDir) && fs.existsSync(/*turbopackIgnore: true*/ oldFilePath)) {
             // Count references in this course
             let refCount = 0;
             for (const mod of course.modules || []) {
@@ -162,7 +162,7 @@ export async function POST(request) {
             }
             if (refCount <= 1) {
               try {
-                fs.unlinkSync(oldFilePath);
+                fs.unlinkSync(/*turbopackIgnore: true*/ oldFilePath);
               } catch (unlinkErr) {
                 console.warn('Could not remove previous video file:', unlinkErr);
               }
@@ -274,20 +274,20 @@ export async function POST(request) {
     } else {
       // Public thumbnail or course image: save inside public/uploads/courses/
       const safeFileName = `thumb-${courseSlug}-${timestamp}${ext}`;
-      const uploadDir = path.resolve(process.cwd(), 'public', 'uploads', 'courses');
+      const uploadDir = path.resolve(/*turbopackIgnore: true*/ process.cwd(), 'public', 'uploads', 'courses');
 
       if (!fs.existsSync(uploadDir)) {
         fs.mkdirSync(uploadDir, { recursive: true });
       }
 
-      const targetPath = path.resolve(uploadDir, safeFileName);
-      if (!targetPath.startsWith(path.resolve(process.cwd(), 'public'))) {
+      const targetPath = path.resolve(/*turbopackIgnore: true*/ uploadDir, safeFileName);
+      if (!targetPath.startsWith(path.resolve(/*turbopackIgnore: true*/ process.cwd(), 'public'))) {
         return NextResponse.json({ error: 'Invalid file path destination.' }, { status: 400 });
       }
 
       const webStream = file.stream();
       const nodeStream = Readable.fromWeb(webStream);
-      const writeStream = fs.createWriteStream(targetPath);
+      const writeStream = fs.createWriteStream(/*turbopackIgnore: true*/ targetPath);
       await pipeline(nodeStream, writeStream);
 
       const publicUrl = `/uploads/courses/${safeFileName}`;
@@ -309,9 +309,9 @@ export async function POST(request) {
       });
     }
   } catch (error) {
-    if (tempPath && fs.existsSync(tempPath)) {
+    if (tempPath && fs.existsSync(/*turbopackIgnore: true*/ tempPath)) {
       try {
-        fs.unlinkSync(tempPath);
+        fs.unlinkSync(/*turbopackIgnore: true*/ tempPath);
       } catch (cleanErr) {
         // Ignore cleanup error
       }

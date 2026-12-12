@@ -93,14 +93,14 @@ export async function GET(request, { params }) {
       authResult.lesson,
       authResult.course?.title
     );
-    if (!filePath || !fs.existsSync(filePath)) {
+    if (!filePath || !fs.existsSync(/*turbopackIgnore: true*/ filePath)) {
       return NextResponse.json(
         { error: 'Video media file not found for this lesson.' },
         { status: 404 }
       );
     }
 
-    const stat = fs.statSync(filePath);
+    const stat = fs.statSync(/*turbopackIgnore: true*/ filePath);
     const fileSize = stat.size;
     const range = request.headers.get('range');
 
@@ -154,7 +154,7 @@ export async function GET(request, { params }) {
     }
 
     const chunkSize = end - start + 1;
-    const nodeStream = fs.createReadStream(filePath, { start, end });
+    const nodeStream = fs.createReadStream(/*turbopackIgnore: true*/ filePath, { start, end });
     const webStream = Readable.toWeb(nodeStream);
 
     return new Response(webStream, {
