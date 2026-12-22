@@ -1,0 +1,999 @@
+/* ─── FITNESSINFU COACH STUDIO MODULE STYLES ────────────────────────── */
+/* Scoped to Coach Studio routes; preserves all existing admin styles. */
+
+.cs-subnav-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 32px;
+  background: #091224;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.cs-subnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 5px;
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+}
+
+.cs-subnav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cs-subnav-link.active {
+  color: #f07c20;
+  background: rgba(240, 124, 32, 0.12);
+  border-color: rgba(240, 124, 32, 0.35);
+}
+
+/* Sidebar nested sub-items */
+.admin-subnav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px 0 8px 18px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(240, 124, 32, 0.28);
+}
+
+.admin-subnav-item {
+  display: block;
+  padding: 7px 12px;
+  border-radius: 4px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.62);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.admin-subnav-item:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.admin-subnav-item.active {
+  color: #f07c20;
+  background: rgba(240, 124, 32, 0.1);
+  font-weight: 600;
+}
+
+/* Session type & status badges */
+.cs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cs-badge-sc {
+  background: rgba(240, 124, 32, 0.14);
+  color: #fb923c;
+  border: 1px solid rgba(240, 124, 32, 0.32);
+}
+
+.cs-badge-fb {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.32);
+}
+
+.cs-badge-cb {
+  background: rgba(59, 130, 246, 0.14);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.32);
+}
+
+.cs-status-draft {
+  background: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.cs-status-planned {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+}
+
+.cs-status-completed {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.32);
+}
+
+/* Save Status Pill */
+.cs-save-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.cs-save-saved {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+  border-color: rgba(34, 197, 94, 0.25);
+}
+
+.cs-save-saving {
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+.cs-save-unsaved {
+  background: rgba(250, 204, 21, 0.12);
+  color: #facc15;
+  border-color: rgba(250, 204, 21, 0.25);
+}
+
+.cs-save-error {
+  background: rgba(239, 68, 68, 0.14);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* Quick Action Planner Cards */
+.cs-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.cs-quick-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, #112242 0%, #0d1a33 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  padding: 22px;
+  text-decoration: none;
+  color: #ffffff;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.cs-quick-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(240, 124, 32, 0.55);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.cs-quick-card-sc::after,
+.cs-quick-card-fb::after,
+.cs-quick-card-cb::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.cs-quick-card-sc::after { background: #f07c20; }
+.cs-quick-card-fb::after { background: #10b981; }
+.cs-quick-card-cb::after { background: #3b82f6; }
+
+.cs-quick-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.cs-quick-card-sc .cs-quick-icon { background: rgba(240, 124, 32, 0.16); color: #fb923c; }
+.cs-quick-card-fb .cs-quick-icon { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+.cs-quick-card-cb .cs-quick-icon { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
+
+.cs-quick-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.cs-quick-desc {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.cs-quick-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #f07c20;
+}
+
+/* Planner Editor Layout */
+.cs-editor-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1200px;
+}
+
+.cs-sticky-action-bar {
+  position: sticky;
+  top: 70px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  background: rgba(13, 27, 53, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+}
+
+.cs-action-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Accordion / Section Panels */
+.cs-section-card {
+  background: #0f1f3d;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cs-section-card.is-dragging {
+  opacity: 0.72;
+  border-color: #f07c20;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.cs-section-card-drills {
+  border-left: 3px solid #10b981;
+}
+
+.cs-section-card-exercises {
+  border-left: 3px solid #f07c20;
+}
+
+.cs-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #122446;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.cs-section-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cs-section-title-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  min-width: 0;
+}
+
+.cs-section-title-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.8px;
+  line-height: 1.1;
+}
+
+.cs-section-title-input {
+  background: #080f1d;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  color: #ffffff;
+  padding: 5px 10px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  min-width: 180px;
+  max-width: 340px;
+  width: 100%;
+}
+
+.cs-section-title-input:focus {
+  outline: none;
+  border-color: #f07c20;
+}
+
+.cs-section-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Drag Handle */
+.cs-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.45);
+  cursor: grab;
+  flex-shrink: 0;
+  touch-action: none;
+}
+
+.cs-drag-handle:hover {
+  color: #f07c20;
+  border-color: rgba(240, 124, 32, 0.35);
+}
+
+.cs-drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Icon Buttons */
+.cs-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.cs-icon-btn:hover {
+  background: rgba(240, 124, 32, 0.14);
+  border-color: rgba(240, 124, 32, 0.4);
+  color: #f07c20;
+}
+
+.cs-icon-btn-danger:hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+
+.cs-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Nested Item Card (Exercise or Drill) */
+.cs-item-card {
+  background: #0b162b;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+
+.cs-item-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.cs-item-card.is-dragging {
+  opacity: 0.7;
+  border-color: #f07c20;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.cs-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.cs-item-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cs-item-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: rgba(240, 124, 32, 0.16);
+  color: #fb923c;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cs-item-index-drill {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+}
+
+.cs-item-summary {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  text-align: left;
+  color: #ffffff;
+  padding: 0;
+  flex: 1;
+}
+
+.cs-item-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-item-meta {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.52);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-item-body {
+  padding: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Drill Sub-groups */
+.cs-drill-group {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+}
+
+.cs-drill-group-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-align: left;
+}
+
+.cs-drill-group-toggle:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.cs-drill-group-body {
+  padding: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Grid helpers inside forms */
+.cs-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cs-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cs-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cs-field .admin-input,
+.cs-field .admin-select,
+.cs-field .admin-textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+.cs-field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.cs-field-optional {
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.cs-field-error {
+  font-size: 0.76rem;
+  color: #f87171;
+}
+
+.cs-field-hint {
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.46);
+  line-height: 1.4;
+}
+
+/* Rating Controls: Readiness (1-5) & RPE (0-10) */
+.cs-readiness-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.cs-readiness-item {
+  background: #0b162b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.cs-rating-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.cs-rating-btn {
+  flex: 1;
+  min-height: 36px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #080f1d;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cs-rating-btn:hover {
+  border-color: #f07c20;
+  color: #ffffff;
+}
+
+.cs-rating-btn.active {
+  background: #f07c20;
+  border-color: #f07c20;
+  color: #ffffff;
+}
+
+.cs-rating-btn.active-good {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+.cs-rpe-strip {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.cs-rpe-btn {
+  min-height: 36px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #080f1d;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cs-rpe-btn:hover {
+  border-color: #f07c20;
+  color: #ffffff;
+}
+
+.cs-rpe-btn.active {
+  background: #f07c20;
+  border-color: #f07c20;
+  color: #ffffff;
+}
+
+.cs-rpe-callout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: rgba(240, 124, 32, 0.08);
+  border: 1px solid rgba(240, 124, 32, 0.24);
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Info Alert / Empty State */
+.cs-empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.015);
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.cs-empty-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+/* Athlete picker dropdown */
+.cs-picker-wrap {
+  position: relative;
+}
+
+.cs-picker-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: #0d1b35;
+  border: 1px solid rgba(240, 124, 32, 0.4);
+  border-radius: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.cs-picker-option {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cs-picker-option:hover {
+  background: rgba(240, 124, 32, 0.12);
+}
+
+.cs-picker-option-email {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+/* Add Section Bar (Combined Planner) */
+.cs-add-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Session Detail / Printable Sheet */
+.cs-detail-header-card {
+  background: linear-gradient(155deg, #102140 0%, #0b1528 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 3px solid #f07c20;
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.cs-detail-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cs-detail-meta-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.cs-detail-meta-value {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-top: 3px;
+}
+
+/* Table row actions */
+.cs-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Mobile Card List (shown on narrow screens) */
+.cs-mobile-cards {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cs-mobile-session-card {
+  background: #0b162b;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Skeleton Loader */
+.cs-skeleton {
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: csShimmer 1.4s infinite linear;
+}
+
+@keyframes csShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* PDF Preview Modal */
+.cs-pdf-modal-box {
+  background: #0d1b35;
+  border: 1px solid rgba(240, 124, 32, 0.4);
+  border-radius: 10px;
+  width: min(980px, 100%);
+  height: min(88vh, 900px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+}
+
+.cs-pdf-frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #e2e8f0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cs-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cs-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .cs-subnav-bar {
+    padding: 8px 16px;
+  }
+  .cs-sticky-action-bar {
+    top: 60px;
+    padding: 10px 12px;
+  }
+  .cs-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .cs-desktop-table {
+    display: none;
+  }
+  .cs-mobile-cards {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-quick-grid,
+  .cs-grid-2,
+  .cs-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .cs-rpe-strip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .cs-section-header {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+  .cs-section-body {
+    padding: 12px;
+  }
+  .cs-item-header {
+    flex-wrap: wrap;
+  }
+}
+
+/* Print Stylesheet — Crisp A4 coaching handout */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body,
+  .admin-layout,
+  .admin-main {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  .admin-sidebar,
+  .admin-mobile-header,
+  .admin-topbar,
+  .cs-subnav-bar,
+  .cs-no-print,
+  .admin-modal-backdrop,
+  .admin-modal-overlay {
+    display: none !important;
+  }
+  .admin-content {
+    padding: 0 !important;
+  }
+  .cs-detail-header-card,
+  .admin-card,
+  .cs-section-card,
+  .cs-item-card,
+  .cs-readiness-item {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .cs-section-header,
+  .cs-item-header {
+    background: #f1f5f9 !important;
+    color: #0b1528 !important;
+    border-color: #cbd5e1 !important;
+  }
+  .cs-detail-meta-value,
+  .cs-item-title,
+  .cs-section-title-text,
+  .admin-card-title {
+    color: #0b1528 !important;
+  }
+  .cs-detail-meta-label,
+  .cs-item-meta,
+  .cs-field-label,
+  .cs-field-hint {
+    color: #475569 !important;
+  }
+}

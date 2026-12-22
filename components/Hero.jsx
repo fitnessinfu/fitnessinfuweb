@@ -73,6 +73,7 @@ export default function Hero() {
           src={heroImage}
           alt="Fitness Coach"
           fill
+          sizes="(max-width: 860px) 80vw, 50vw"
           style={{ objectFit: 'contain', objectPosition: 'bottom right' }}
           priority
         />

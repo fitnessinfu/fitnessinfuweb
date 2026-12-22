@@ -8,9 +8,19 @@ import { usePathname, useRouter } from 'next/navigation';
 const NAV_ITEMS = [
   { href: '/admin/dashboard', label: 'Dashboard', icon: '📊' },
   { href: '/admin/courses', label: 'Courses', icon: '🏋️' },
+  { href: '/admin/coach-studio', label: 'Coach Studio', icon: '📋' },
   { href: '/admin/users', label: 'Athletes & Users', icon: '👥' },
   { href: '/admin/attendance', label: 'Attendance', icon: '📅' },
   { href: '/admin/activity', label: 'Activity Logs', icon: '⚡' },
+];
+
+const COACH_STUDIO_SUBNAV = [
+  { href: '/admin/coach-studio', label: 'Overview', exact: true },
+  { href: '/admin/coach-studio/new', label: 'Create Session', exact: true },
+  { href: '/admin/coach-studio/new/strength-conditioning', label: 'Strength & Cond.' },
+  { href: '/admin/coach-studio/new/football', label: 'Football Planner' },
+  { href: '/admin/coach-studio/new/combined', label: 'Combined Planner' },
+  { href: '/admin/coach-studio/sessions', label: 'Session History' },
 ];
 
 export default function AdminSidebar({ admin }) {
@@ -98,16 +108,37 @@ export default function AdminSidebar({ admin }) {
         <nav className="admin-nav">
           {NAV_ITEMS.map((item) => {
             const isActive = pathname === item.href || (item.href !== '/admin/dashboard' && pathname.startsWith(item.href));
+            const isCoachStudio = item.href === '/admin/coach-studio';
             return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`admin-nav-item ${isActive ? 'active' : ''}`}
-                onClick={() => setMobileOpen(false)}
-              >
-                <span className="admin-nav-icon">{item.icon}</span>
-                <span>{item.label}</span>
-              </Link>
+              <div key={item.href}>
+                <Link
+                  href={item.href}
+                  className={`admin-nav-item ${isActive ? 'active' : ''}`}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <span className="admin-nav-icon">{item.icon}</span>
+                  <span>{item.label}</span>
+                </Link>
+                {isCoachStudio && isActive && (
+                  <div className="admin-subnav">
+                    {COACH_STUDIO_SUBNAV.map((sub) => {
+                      const subActive = sub.exact
+                        ? pathname === sub.href
+                        : pathname.startsWith(sub.href);
+                      return (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          className={`admin-subnav-item ${subActive ? 'active' : ''}`}
+                          onClick={() => setMobileOpen(false)}
+                        >
+                          {sub.label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             );
           })}
 

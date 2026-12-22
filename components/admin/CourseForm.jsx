@@ -494,6 +494,7 @@ export default function CourseForm({ initialData = null, isEdit = false }) {
                 src={formData.thumbnail}
                 alt="Course preview"
                 fill
+                sizes="160px"
                 style={{ objectFit: 'cover' }}
               />
             </div>
